@@ -48,8 +48,8 @@ httpd-ansible-cicd/
 
 ## Target Server
 
-- Hostname: Hemalatha
-- IP Address: 192.168.1.43
+- Hostname: nandakishore
+- IP Address: 192.168.1.41
 - SSH User: ansible
 
 ## Deployment Verification
