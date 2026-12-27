@@ -1,0 +1,5 @@
+[webservers]
+nandakishore ansible_host=192.168.1.41 ansible_user=ansible
+
+[webservers:vars]
+ansible_become=true
