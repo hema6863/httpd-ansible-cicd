@@ -1,0 +1,38 @@
+---
+- name: Linux User Management
+  hosts: nanadakishore
+  become: yes
+
+  vars:
+    users:
+      - name: sachin
+        group: developers
+      - name: chris
+        group: developers
+      - name: christina
+        group: devops
+      - name: jason
+        group: devops
+      - name: george
+        group: developers
+
+  tasks:
+    - name: Create developers group
+      ansible.builtin.group:
+        name: developers
+        state: present
+
+    - name: Create devops group
+      ansible.builtin.group:
+        name: devops
+        state: present
+
+    - name: Create Linux users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        groups: "{{ item.group }}"
+        append: yes
+        shell: /bin/bash
+        create_home: yes
+        state: present
+      loop: "{{ users }}"
