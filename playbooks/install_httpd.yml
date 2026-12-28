@@ -1,6 +1,6 @@
 ---
 - name: Install and configure HTTPD web server
-  hosts: hemalatha
+  hosts: nandakishore
   become: true
   gather_facts: true
 
@@ -27,7 +27,6 @@
           <body>
             <h1>Apache HTTPD deployed through Ansible CI/CD</h1>
             <p>Deployment managed by GitHub Actions and AWX..</p>
-          </body>
           </html>
         dest: /var/www/html/index.html
         owner: root
